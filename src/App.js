@@ -10,6 +10,7 @@ import Preview from "./Preview.js";
 function App() {
   const [feedback, setFeedback] = useState("");
   const [partySize, setPartySize] = useState(2);
+  const [sentiment, setSentiment] = useState("🧐");
 
   const feedbackPlaceholder =
     "Let us know what we did well or could improve...";
@@ -31,6 +32,8 @@ function App() {
             feedbackPlaceholder={feedbackPlaceholder}
             setFeedback={handleTextInput}
             setPartySize={handlePartySizeInput}
+            sentiment={sentiment}
+            setSentiment={setSentiment}
           />
         </section>
         <section className="app-right">

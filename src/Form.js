@@ -2,10 +2,17 @@ import "./Form.css";
 
 import PropTypes from "prop-types";
 import React from "react";
+import EmojiPicker from "./EmojiPicker";
 
 // TODO: Wire up input and implement emoji picker
 function Form(props) {
-  const { setFeedback, feedbackPlaceholder, setPartySize } = props;
+  const {
+    setFeedback,
+    feedbackPlaceholder,
+    setPartySize,
+    sentiment,
+    setSentiment,
+  } = props;
 
   return (
     <div className="form">
@@ -29,7 +36,8 @@ function Form(props) {
       />
 
       <label className="form-label">How was your meal?</label>
-      <div className="emoji-picker-container">Add emoji input here</div>
+      {/* <div className="emoji-picker-container">Add emoji input here</div> */}
+      <EmojiPicker sentiment={sentiment} setSentiment={setSentiment} />
     </div>
   );
 }
