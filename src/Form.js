@@ -5,6 +5,8 @@ import React from "react";
 
 // TODO: Wire up input and implement emoji picker
 function Form(props) {
+  const { setFeedback, feedbackPlaceholder, setPartySize } = props;
+
   return (
     <div className="form">
       <label className="form-label">Your feedback</label>
@@ -12,7 +14,8 @@ function Form(props) {
         className="form-textarea"
         name="feedback"
         rows="4"
-        placeholder={props.feedbackPlaceholder}
+        placeholder={feedbackPlaceholder}
+        onChange={setFeedback}
       />
 
       <label className="form-label">How many in your party?</label>
@@ -21,6 +24,8 @@ function Form(props) {
         type="number"
         name="party"
         placeholder="2"
+        onChange={setPartySize}
+        min={1}
       />
 
       <label className="form-label">How was your meal?</label>

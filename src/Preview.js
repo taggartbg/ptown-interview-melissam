@@ -1,11 +1,10 @@
 import "./Preview.css";
 
 import PropTypes from "prop-types";
-import React from "react";
 
 // TODO: Make content and styling dynamic
 function Preview(props) {
-  const partySize = 2;
+  const { feedback, partySize } = props;
 
   return (
     <section className="preview">
@@ -16,9 +15,7 @@ function Preview(props) {
             🧐
           </span>
         </div>
-        <div className="preview-feedback placeholder-color">
-          {props.feedbackPlaceholder}
-        </div>
+        {<div className="preview-feedback placeholder-color">{feedback}</div>}
         <div className="preview-party">
           {partySize} {partySize > 1 ? "people" : "person"} dined here.
         </div>
